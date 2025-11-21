@@ -1,0 +1,239 @@
+📘 DOCUMENTAÇÃO — Sistema de Automação de Notas Fiscais (NF-e) para Canteiros
+1) O Problema Real do Mundo Real
+
+Na obra, 90% das Notas Fiscais chegam escaneadas e não no PDF original emitido pela empresa.
+OCR em imagem é um inferno:
+— erra número
+— troca vírgula por ponto
+— confunde “O” com “0”
+— dá retrabalho
+— abre margem pra erro humano
+
+Além disso, cada canteiro tinha um encarregado lançando NF na mão, pegando peso, valores, descrição… tudo digitado. Lento e propenso a erro — e você em breve vai gerenciar 3 canteiros.
+
+Você precisava de um processo:
+
+rápido
+
+padronizado
+
+impossível de errar
+
+que qualquer encarregado consiga usar
+
+E, principalmente: sem depender de PDFs originais.
+
+2) A Ideia Inicial
+
+Sua sacada foi perfeita:
+
+“E se eu usar só a chave de acesso da nota (44 dígitos) e puxar a NF diretamente da SEFAZ?”
+
+Com a chave, dá pra baixar a NF original: XML ou DANFE.
+Com o XML -> extração perfeita, zero OCR.
+
+Mas aí entramos nos obstáculos.
+
+3) Os Desafios Iniciais
+Desafio 1 — SEFAZ exige certificado digital
+
+Para consultar NFs direto na SEFAZ, você precisa:
+
+Certificado A1 ou A3 da empresa
+
+acesso aos webservices NFeDistribuicaoDFe
+
+Só que:
+
+seu supervisor não tinha
+
+talvez a empresa nem tenha A1
+
+o A3 deve estar trancado fisicamente na sede
+
+Ou seja: esse caminho morreu por burocracia.
+
+Desafio 2 — Você precisava de um jeito de puxar XML sem depender da empresa
+
+Foi aqui que encontramos a alternativa de ouro:
+
+O site Consulta DANFE / MeuDANFE
+Eles permitem:
+
+baixar XML de notas emitidas nos últimos 2 meses SEM certificado
+
+baixar notas antigas por R$ 0,01 cada
+
+guardar tudo na área do cliente
+
+usar uma API gratuita pra converter XML → PDF/DANFE
+
+Ou seja: bypass legalizado da necessidade de certificado.
+
+E ainda é barato demais pra se preocupar.
+
+4) A Solução Final — O Novo Fluxo
+A) Cada encarregado abre uma página web
+
+Essa página terá:
+
+campo para digitar a chave (com validação de 44 dígitos)
+
+campo para escolher o canteiro (L101, L102, L103…)
+
+botão “Registrar Nota”
+
+Simples que dói.
+
+B) O backend Django faz o trabalho sujo
+
+Fluxo:
+
+Recebe a chave
+
+Verifica se tem 44 dígitos
+
+Consulta a API do MeuDANFE
+
+Recebe o XML oficial
+
+Joga no parser Python
+
+Extrai:
+
+Data de saída
+
+Nome fantasia do fornecedor
+
+Descrição
+
+Quantidade
+
+Valor unitário
+
+Valor total do item
+
+Valor total da NF
+
+Peso líquido
+
+Endereço de entrega
+
+Salva tudo no banco
+
+Retorna um JSON bonitinho pro front
+
+Você acabou de criar uma mini plataforma fiscal interna.
+
+5) Nova Estrutura Técnica
+Tecnologias que escolhemos
+
+Django (backend robusto, admin automático)
+
+SQLite (simples e suficiente por enquanto)
+
+Requests (pra chamar a API do MeuDANFE)
+
+Parser XML manual (mais preciso que libs prontas)
+
+Endpoint REST (para a página web)
+
+6) O Avanço Concreto que Fizemos (agora pouco)
+
+Montamos tudo isso:
+
+✔ Criamos o projeto Django
+✔ Criamos o app nfs
+✔ Criamos modelos Canteiro e NotaFiscal
+✔ Configuramos o banco
+✔ Criamos o parser do XML
+✔ Tratamos nomes, valores, data, peso, descrição, etc
+✔ Criamos funções auxiliares (limpeza, parser ISO, endereço…)
+✔ Lidamos com os namespaces da SEFAZ
+✔ Criamos função única criar_nf_a_partir_do_xml()
+✔ Testamos com seu XML real
+
+E o mais importante:
+
+Funcionou perfeitamente.
+
+Essa linha aqui é um marco histórico:
+
+(1, '229064', 'BRAMETAL', 14267.3, 1084.141, 'RODOVIA MG 443, KM 07, FAZENDA DO CADETE, OURO BRANCO/MG Bairro: ZONA RURAL Municipio: OURO BRANCO, MG CEP: 36420000')
+
+
+Isso significa que o seu parser:
+
+entendeu a nota
+
+extraiu tudo com precisão
+
+salvou no banco
+
+retornou os dados corretos
+
+Tudo isso sem PDF, sem OCR, sem erro humano.
+
+7) Os Erros que Apareceram e Como Foi Resolvido
+Erro 1 — PowerShell bloqueou o activate
+
+Mensagem:
+
+“execução de scripts foi desabilitada”
+
+Solução:
+Usamos Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass.
+
+Simples, limpo, não precisa permissão de admin.
+
+Erro 2 — XML malformado (line 1, column 0)
+
+O navegador sempre coloca texto antes do XML:
+
+“This XML file does not appear…”
+
+O Python engasgou com isso.
+
+Solução:
+Adicionar logicazinha pra ignorar tudo até o primeiro <.
+
+8) Por que esse sistema é essencial para você?
+→ 1. Produtividade
+
+Canteiro lança uma NF em 5 segundos.
+
+→ 2. Precisão
+
+Sem erro humano.
+Sem OCR.
+Sem números trocados.
+
+→ 3. Padronização
+
+Todo mundo usa a mesma tela, o mesmo processo.
+
+→ 4. Escalabilidade
+
+Serve para 3 canteiros.
+Serve para 30.
+Serve para 300.
+
+→ 5. Evita retrabalho
+
+NF registrada uma vez → salva no banco → disponível pra relatórios.
+
+→ 6. Você vira dono do processo
+
+Você não depende mais de PDF original, de fornecedor, de ninguém.
+
+9) Próximos Passos (recomendado)
+
+Criar o endpoint REST /api/nf/
+
+Criar tela web simples
+
+Adicionar lista de notas já lançadas
+
+Exportação pra Excel automática
+
+Futuro: criar seu próprio app offline pra equipe

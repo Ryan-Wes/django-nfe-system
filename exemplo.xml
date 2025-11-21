@@ -1,0 +1,196 @@
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+<protNFe>
+<infProt>
+<nProt>232250163831781</nProt>
+<digVal>+Af5fR8cJ/gxTptXJm7jHYaptN0</digVal>
+<dhRecbto>2025-11-14T22:58:08-03:00</dhRecbto>
+<chNFe>32251183249078000171550010002290641375594979</chNFe>
+<xMotivo>Autorizado o uso da NF-e</xMotivo>
+<cStat>100</cStat>
+</infProt>
+</protNFe>
+<NFe>
+<infNFe Id="NFe32251183249078000171550010002290641375594979">
+<ide>
+<tpNF>1</tpNF>
+<mod>55</mod>
+<indPres>0</indPres>
+<tpImp>1</tpImp>
+<nNF>229064</nNF>
+<cMunFG>3203205</cMunFG>
+<procEmi>0</procEmi>
+<finNFe>1</finNFe>
+<dhEmi>2025-11-14T22:56:00-03:00</dhEmi>
+<tpAmb>1</tpAmb>
+<indFinal>1</indFinal>
+<dhSaiEnt>2025-11-14T22:56:00-03:00</dhSaiEnt>
+<idDest>2</idDest>
+<tpEmis>1</tpEmis>
+<cDV>9</cDV>
+<cUF>32</cUF>
+<serie>1</serie>
+<natOp>SIMPLES REMESSA</natOp>
+<cNF>37559497</cNF>
+<verProc>12.1.2210 | 3.0</verProc>
+</ide>
+<emit>
+<xNome>BRAMETAL S/A</xNome>
+<CRT>3</CRT>
+<xFant>BRAMETAL</xFant>
+<CNPJ>83249078000171</CNPJ>
+<enderEmit>
+<xCpl>CX POSTAL 195</xCpl>
+<fone>2721039400</fone>
+<UF>ES</UF>
+<xPais>BRASIL</xPais>
+<cPais>1058</cPais>
+<xLgr>ROD.GOV.MARIO COVAS-LADO PAR KM 163 No S/N</xLgr>
+<xMun>LINHARES</xMun>
+<nro>SN</nro>
+<cMun>3203205</cMun>
+<xBairro>RIO QUARTEL</xBairro>
+<CEP>29913300</CEP>
+</enderEmit>
+<IE>082028907</IE>
+</emit>
+<dest>
+<xNome>VERDE TRANSMISSAO DE ENERGIA S.A</xNome>
+<CNPJ>44323802000299</CNPJ>
+<enderDest>
+<xCpl>LOJA 05</xCpl>
+<fone>2121019900</fone>
+<UF>MG</UF>
+<xPais>BRASIL</xPais>
+<cPais>1058</cPais>
+<xLgr>AV JOSE FARIA DA ROCHA</xLgr>
+<xMun>CONTAGEM</xMun>
+<nro>1876</nro>
+<cMun>3118601</cMun>
+<xBairro>ELDORADO</xBairro>
+<CEP>32315040</CEP>
+</enderDest>
+<IE>0044859150090</IE>
+<indIEDest>1</indIEDest>
+<email>RDINIZO@CYMIBR.COM;logistica4@transportesgilvanio.com.br;fat</email>
+</dest>
+<det>
+<nItem>1</nItem>
+<prod>
+<cEAN>SEM GTIN</cEAN>
+<cProd>1503684</cProd>
+<qCom>75.8040</qCom>
+<cEANTrib>SEM GTIN</cEANTrib>
+<vUnTrib>13.16000000</vUnTrib>
+<cBenef/>
+<qTrib>75.8040</qTrib>
+<vProd>997.58</vProd>
+<xProd>SPVL51 - SAC 1320/25 - SPVL51</xProd>
+<vUnCom>13.16000000</vUnCom>
+<indTot>1</indTot>
+<uTrib>KG</uTrib>
+<NCM>73082000</NCM>
+<uCom>KG</uCom>
+<CFOP>6949</CFOP>
+</prod>
+<imposto>
+<vTotTrib>313.74</vTotTrib>
+<ICMS>
+<ICMS00>
+<modBC>3</modBC>
+<orig>0</orig>
+<CST>00</CST>
+<vBC>997.58</vBC>
+<vICMS>119.71</vICMS>
+<pICMS>12.0000</pICMS>
+</ICMS00>
+</ICMS>
+<IPI>
+<IPINT>
+<CST>51</CST>
+</IPINT>
+<cEnq>999</cEnq>
+</IPI>
+<COFINS>
+<COFINSOutr>
+<vCOFINS>0</vCOFINS>
+<CST>49</CST>
+<vBC>0</vBC>
+<pCOFINS>0</pCOFINS>
+</COFINSOutr>
+</COFINS>
+<PIS>
+<PISOutr>
+<vPIS>0</vPIS>
+<CST>49</CST>
+<vBC>0</vBC>
+<pPIS>0</pPIS>
+</PISOutr>
+</PIS>
+</imposto>
+</det>
+<total>
+<ICMSTot>
+<vICMSUFDest>0</vICMSUFDest>
+<vICMSUFRemet>0</vICMSUFRemet>
+<vCOFINS>0</vCOFINS>
+<vBCST>0</vBCST>
+<vICMSDeson>0</vICMSDeson>
+<vFCPUFDest>0</vFCPUFDest>
+<vProd>14267.30</vProd>
+<vSeg>0</vSeg>
+<vFCP>0</vFCP>
+<vFCPST>0</vFCPST>
+<vNF>14267.30</vNF>
+<vTotTrib>4487.07</vTotTrib>
+<vPIS>0</vPIS>
+<vIPIDevol>0</vIPIDevol>
+<vBC>14267.30</vBC>
+<vST>0</vST>
+<vICMS>1712.08</vICMS>
+<vII>0</vII>
+<vFCPSTRet>0</vFCPSTRet>
+<vDesc>0</vDesc>
+<vOutro>0</vOutro>
+<vIPI>0</vIPI>
+<vFrete>0</vFrete>
+</ICMSTot>
+</total>
+<transp>
+<modFrete>0</modFrete>
+<vol>
+<pesoL>1084.141</pesoL>
+<esp>FARDOS</esp>
+<qVol>6</qVol>
+<pesoB>1084.141</pesoB>
+</vol>
+<transporta>
+<xNome>TRANSPORTES GILVANIO LTDA</xNome>
+<UF>SC</UF>
+<xEnder>ROD GENESIO MAZON</xEnder>
+<xMun>ABDON BATISTA</xMun>
+<CNPJ>79014908000104</CNPJ>
+<IE>251851362</IE>
+</transporta>
+</transp>
+<pag>
+<detPag>
+<vPag>14267.30</vPag>
+<tPag>15</tPag>
+<indPag>0</indPag>
+</detPag>
+</pag>
+<infAdic>
+<infCpl>L102-CNO N 90.015.17807/77-VENDA DE BENS EFETUADOS COM A SUSPENSAO DA EXIGENCIA DA CONTRIBUICAO PARA O PIS/PASEP E DA COFINS NOS EXATOS TERMOS DA PORTARIA SPE/N 1778 DE 16/11/22 E ADE N 2 DE 03/01/23 CONFORME LEI N 11488 DE 15/06/07 E DECRETO N 6144, DE 03/07/07 COM SUAS ALTERACOES. RNC 63 NF DE ORIGEM Endereco de Entrega: RODOVIA MG 443, KM 07, FAZENDA DO CADETE, OURO BRANCO/MG Bairro: ZONA RURAL Municipio: OURO BRANCO, MG CEP: 36420000 NUM.CONTRATO: 000000000001188 PLANILHA: SAC 1320/25 RNC 63 ROMANEIO: 045349 PEDIDO(S): 230851 Valor Aproximado dos Tributos: R$ 4487.07 (31.45%). Fonte: IBPT.</infCpl>
+<infAdFisco>Aliquota do IPI reduzida a zero conforme tabela anexa ao RIPI, Decreto 8.950, de 29 de dezembro de 2016.</infAdFisco>
+</infAdic>
+<infRespTec>
+<fone>1128593904</fone>
+<CNPJ>53113791000122</CNPJ>
+<xContato>Rodrigo de Almeida Sartorio</xContato>
+<email>resp_tecnico_dfe_protheus@totvs.com.br</email>
+</infRespTec>
+</infNFe>
+</NFe>
+<versao>4.00</versao>
+</nfeProc>
