@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Lançar NF</title>
+    <style>
+        :root {
+            --primary: #263F87;
+            --primary-light: #3f5bb8;
+            --danger: #b3261e;
+            --success: #1e7b34;
+            --border: #d0d0d0;
+            --bg: #f5f5f7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 16px 40px;
+            background: var(--bg);
+        }
+
+        h1 {
+            color: #222;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 13px;
+            color: #333;
+        }
+
+        input, select, button {
+            padding: 7px 9px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px rgba(38, 63, 135, 0.2);
+        }
+
+        #chave_info {
+            font-size: 11px;
+            color: #666;
+        }
+
+        #chave_info.erro {
+            color: var(--danger);
+        }
+
+        #chave_info.ok {
+            color: var(--success);
+        }
+
+        button[type="submit"] {
+            grid-column: 1 / -1;
+            margin-top: 4px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.05s ease;
+        }
+
+        button[type="submit"]:hover:not(:disabled) {
+            background: var(--primary-light);
+        }
+
+        button[type="submit"]:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        button[type="submit"]:disabled {
+            background: #999;
+            cursor: default;
+        }
+
+        #resultado {
+            min-height: 40px;
+            font-size: 14px;
+        }
+
+        .erro {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        .ok {
+            color: var(--success);
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 6px;
+            font-size: 11px;
+            border-radius: 999px;
+            background: #e7ecff;
+            color: #233166;
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+
+        .resumo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 8px 16px;
+            margin-top: 8px;
+        }
+
+        .resumo-bloco strong {
+            display: block;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .resumo-bloco span {
+            font-size: 14px;
+            color: #111;
+        }
+
+        .muted {
+            color: #777;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lançamento de NF-e</h1>
+    <p class="subtitle">
+        Preencha os campos abaixo, informe a chave de acesso e clique em <strong>Lançar NF</strong>.
+    </p>
+
+    <div class="card">
+        <form id="form-nf">
+            <div class="field" style="grid-column: 1 / -1;">
+                <label for="chave_acesso">Chave de acesso (44 dígitos):</label>
+                <input
+                    type="text"
+                    id="chave_acesso"
+                    name="chave_acesso"
+                    maxlength="44"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required
+                >
+                <div id="chave_info">Digite apenas números. 0 / 44 dígitos.</div>
+            </div>
+
+            <div class="field">
+                <label for="linha">Linha:</label>
+                <select id="linha" name="linha" required>
+                    <option value="">Selecione...</option>
+                    <option value="L101">L101</option>
+                    <option value="L102">L102</option>
+                    <option value="L103">L103</option>
+                    <!-- você adiciona mais depois -->
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="nome_canteiro">Nome do canteiro (cidade):</label>
+                <input type="text" id="nome_canteiro" name="nome_canteiro" required>
+            </div>
+
+            <div class="field">
+                <label for="nome_pessoa">Nome de quem está lançando:</label>
+                <input type="text" id="nome_pessoa" name="nome_pessoa" required>
+            </div>
+
+            <div class="field">
+                <label for="data_recebimento">Data de recebimento:</label>
+                <input type="date" id="data_recebimento" name="data_recebimento" required>
+            </div>
+
+            <button type="submit" id="btn_submit">Lançar NF</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div id="resultado" class="muted">
+            Nenhuma NF lançada ainda.
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("form-nf");
+        const resultado = document.getElementById("resultado");
+        const chaveInput = document.getElementById("chave_acesso");
+        const chaveInfo = document.getElementById("chave_info");
+        const btnSubmit = document.getElementById("btn_submit");
+
+        // Limita a chave a dígitos e mostra contagem
+        chaveInput.addEventListener("input", () => {
+            let valor = chaveInput.value.replace(/\D/g, ""); // remove tudo que não é número
+            if (valor.length > 44) {
+                valor = valor.slice(0, 44);
+            }
+            chaveInput.value = valor;
+
+            const len = valor.length;
+            chaveInfo.textContent = `${len} / 44 dígitos.`;
+
+            chaveInfo.classList.remove("erro", "ok");
+            if (len === 44) {
+                chaveInfo.classList.add("ok");
+                chaveInfo.textContent = `${len} / 44 dígitos. Chave completa.`;
+            } else if (len > 0 && len < 44) {
+                chaveInfo.classList.add("erro");
+                chaveInfo.textContent = `${len} / 44 dígitos. Faltam ${44 - len}.`;
+            }
+        });
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault(); // não recarregar a página
+
+            const chave = chaveInput.value.trim();
+            const linha = document.getElementById("linha").value;
+            const nome_pessoa = document.getElementById("nome_pessoa").value.trim();
+            const data_recebimento = document.getElementById("data_recebimento").value;
+            const nome_canteiro = document.getElementById("nome_canteiro").value.trim();
+
+            // validação da chave
+            if (chave.length !== 44 || !/^\d+$/.test(chave)) {
+                resultado.innerHTML = "<span class='erro'>A chave de acesso deve ter exatamente 44 dígitos numéricos.</span>";
+                return;
+            }
+
+            if (!linha || !nome_pessoa || !data_recebimento || !nome_canteiro) {
+                resultado.innerHTML = "<span class='erro'>Preencha todos os campos obrigatórios.</span>";
+                return;
+            }
+
+            const payload = {
+                chave_acesso: chave,
+                canteiro: nome_canteiro  // por enquanto o backend só usa isso
+                // depois podemos enviar linha, pessoa, data_recebimento também
+            };
+
+            btnSubmit.disabled = true;
+            btnSubmit.textContent = "Lançando NF...";
+            resultado.innerHTML = "Processando NF, aguarde...";
+
+            try {
+                const resp = await fetch("/api/registrar-nf/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await resp.json();
+
+                if (!resp.ok) {
+                    resultado.innerHTML = `<span class='erro'>Erro: ${data.erro || "Falha ao processar NF."}</span>`;
+                } else {
+                    resultado.innerHTML = `
+                        <span class="ok">NF lançada com sucesso!</span>
+                        <div class="resumo-grid">
+                            <div class="resumo-bloco">
+                                <strong>Responsável pelo lançamento</strong>
+                                <span>${nome_pessoa}</span>
+                            </div>
+                            <div class="resumo-bloco">
+                                <strong>Data de recebimento</strong>
+                                <span>${data_recebimento}</span>
+                            </div>
+                            <div class="resumo-bloco">
+                                <strong>Linha</strong>
+                                <span>${linha}</span>
+                            </div>
+                            <div class="resumo-bloco">
+                                <strong>Canteiro (cidade)</strong>
+                                <span>${nome_canteiro}</span>
+                            </div>
+                            <div class="resumo-bloco">
+                                <strong>Fornecedor</strong>
+                                <span>${data.fornecedor || "-"}</span>
+                            </div>
+                            <div class="resumo-bloco">
+                                <strong>Valor total da NF</strong>
+                                <span>R$ ${data.valor_total?.toFixed ? data.valor_total.toFixed(2) : data.valor_total}</span>
+                            </div>
+                            <div class="resumo-bloco">
+                                <strong>Peso líquido</strong>
+                                <span>${data.peso_liquido} kg</span>
+                            </div>
+                        </div>
+                        <p class="muted" style="margin-top:10px;">
+                            ID interno da NF: ${data.nf_id}
+                        </p>
+                    `;
+                }
+            } catch (err) {
+                console.error(err);
+                resultado.innerHTML = `<span class='erro'>Falha ao conectar com a API.</span>`;
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = "Lançar NF";
+            }
+        });
+    </script>
+</body>
+</html>

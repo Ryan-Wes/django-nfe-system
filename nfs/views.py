@@ -3,6 +3,10 @@ from django.shortcuts import render
 # Create your views here.
 from django.http import JsonResponse
 
+def lancar_nf_page(request):
+    return render(request, "nfs/lancar_nf.html")
+
+
 def api_teste(request):
     return JsonResponse({"status": "ok", "mensagem": "API funcionando"})
 

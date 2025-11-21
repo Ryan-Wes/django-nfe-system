@@ -22,5 +22,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/teste/', views.api_teste),
     path("api/registrar-nf/", views.registrar_nf),
-
+    path("lancar-nf/", views.lancar_nf_page),
 ]
